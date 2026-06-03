@@ -24,6 +24,10 @@ ifdef USE_LUA_VERSION
   USE_LUA51:=
   USE_LUA52:=
   USE_LUA53:=
+  USE_LUA54:=
+  ifeq ($(USE_LUA_VERSION), 54)
+    USE_LUA54:=Yes
+  endif
   ifeq ($(USE_LUA_VERSION), 53)
     USE_LUA53:=Yes
   endif
@@ -36,20 +40,26 @@ ifdef USE_LUA_VERSION
   endif
 endif
 
-ifdef USE_LUA53
+ifdef USE_LUA54
   DEFINES += LUA_COMPAT_MODULE
-  LUASFX = 53
-  LUA_VER = 5.3
+  LUASFX = 54
+  LUA_VER = 5.4
 else
-ifdef USE_LUA52
-  DEFINES += LUA_COMPAT_MODULE
-  LUASFX = 52
-  LUA_VER = 5.2
-else
-  USE_LUA51 = Yes
-  LUASFX = 51
-  LUA_VER = 5.1
-endif
+  ifdef USE_LUA53
+    DEFINES += LUA_COMPAT_MODULE
+    LUASFX = 53
+    LUA_VER = 5.3
+  else
+    ifdef USE_LUA52
+      DEFINES += LUA_COMPAT_MODULE
+      LUASFX = 52
+      LUA_VER = 5.2
+    else
+      USE_LUA51 = Yes
+      LUASFX = 51
+      LUA_VER = 5.1
+    endif
+  endif
 endif
 
 LIBNAME := $(LIBNAME)$(LUASFX)

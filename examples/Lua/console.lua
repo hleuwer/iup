@@ -10,6 +10,7 @@ console.prompt = iup.text{expand="Horizontal", dragdrop = "Yes"}
 console.output = iup.text{expand="Yes", 
                   readonly="Yes", 
                   bgcolor="232 232 232", 
+		  fgcolor="10 10 10",
                   font = "Courier, 11",
                   appendnewline = "No",
                   multiline = "Yes"}

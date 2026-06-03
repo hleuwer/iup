@@ -130,6 +130,11 @@ install-mod: mods52.list mods53.list
 		cp -f lib/$(TEC_UNAME)/Lua53/lib$$i $(INSTALL_LIBDIR)/lib$$i; \
 		ln -f -s $(INSTALL_LIBDIR)/lib$$i $(INSTALL_MODDIR)/5.3/$$i; \
 	done
+	@mkdir -p $(INSTALL_MODDIR)/5.4 
+	@for i in $(shell cat mods54.list); do \
+		cp -f lib/$(TEC_UNAME)/Lua54/lib$$i $(INSTALL_LIBDIR)/lib$$i; \
+		ln -f -s $(INSTALL_LIBDIR)/lib$$i $(INSTALL_MODDIR)/5.4/$$i; \
+	done
 
 tec_uname:
 	@echo $(TEC_UNAME) > tec_uname.txt
@@ -146,6 +151,7 @@ endif
 #	@cd lib/$(TEC_UNAME)/Lua51 && ls *.so | sed  s/lib//1 > ../../../mods51.list
 	@cd lib/$(TEC_UNAME)/Lua52 && ls *.so | sed  s/lib//1 > ../../../mods52.list
 	@cd lib/$(TEC_UNAME)/Lua53 && ls *.so | sed  s/lib//1 > ../../../mods53.list
+	@cd lib/$(TEC_UNAME)/Lua54 && ls *.so | sed  s/lib//1 > ../../../mods54.list
 	@find bin/$(TEC_UNAME) -type f > apps.list
 	@find . -name "*.a" > slib.list
 	@echo $(TEC_UNAME) > tec_uname.txt

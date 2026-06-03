@@ -18,6 +18,11 @@ DEF_FILE = iup_mglplot.def
 INCLUDES = ../include ../src . 
 LDIR = ../lib/$(TEC_UNAME) $(CD)/lib/$(TEC_UNAME)
 LIBS := iup iupgl $(LIBS)
+
+ifdef USE_PKGCONFIG
+  FULL_INCLUDES += -I/opt/homebrew/include
+endif
+
 DEFINES += MGL_STATIC_DEFINE MGL_SRC
 
 # File config.h modified for IUP

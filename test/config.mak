@@ -15,7 +15,9 @@ else
 endif
 
 INCLUDES = ../include
-
+FULL_INCLUDES += -I/opt/homebrew/include
+FULL_LIBS += -lgmodule-2.0
+FULL_LDIR += -L/opt/homebrew/lib
 USE_IUP3 = Yes
 USE_STATIC = Yes
 

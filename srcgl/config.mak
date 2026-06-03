@@ -7,6 +7,12 @@ ifdef DBG
 endif  
 
 INCLUDES = ../include ../src
+ifdef USE_PKGCONFIG
+  FULL_INCLUDES+=-I/opt/homebrew/include
+  FULL_INCLUDES+=$(shell pkg-config --cflags-only-I x11 xcb)
+  FULL_LDIR+=-L/opt/homebrew/lib
+endif
+
 LDIR = ../lib/$(TEC_UNAME)  
 LIBS = iup
 

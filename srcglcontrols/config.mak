@@ -13,6 +13,11 @@ SRC = iup_glcontrols.c iup_glcanvasbox.c iup_glsubcanvas.c iup_gllabel.c \
 LIBS = iupgl iup
 LDIR = ../lib/$(TEC_UNAME) $(CD)/lib/$(TEC_UNAME)
 
+ifdef USE_PKGCONFIG
+  FULL_INCLUDES += $(shell pkg-config --cflags-only-I fontconfig)
+  FULL_LDIR += $(shell pkg-config --libs-only-L fontconfig)
+endif
+
 USE_FTGL = Yes
 USE_OPENGL = Yes
 

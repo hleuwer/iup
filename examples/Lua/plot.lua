@@ -1,7 +1,10 @@
 
 require("iuplua")
-require("iuplua_plot")
+print("#1#")
 require("cdlua")
+print("#2#")
+require("iuplua_plot")
+print("#3#")
 
 plot = iup.plot{
 --    TITLE = "Plot Test",
