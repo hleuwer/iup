@@ -778,11 +778,14 @@ ifneq ($(findstring MacOS, $(TEC_UNAME)), )
   MOTIF_INC := /usr/OpenMotif/include
   MOTIF_LIB := /usr/OpenMotif/lib
   ifdef BUILD_DYLIB
-    STDLDFLAGS := -dynamiclib -Wl -fno-common -headerpad_max_install_names -undefined dynamic_lookup -install_name lib$(TARGETNAME).dylib
+    #STDLDFLAGS := -dynamiclib -Wl -fno-common -headerpad_max_install_names -undefined dynamic_lookup -install_name lib$(TARGETNAME).dylib
+    STDLDFLAGS := -dynamiclib -fno-common -headerpad_max_install_names -undefined dynamic_lookup -install_name lib$(TARGETNAME).dylib
     DLIBEXT := dylib
     STDFLAGS += -fno-common
   else
-    STDLDFLAGS := -bundle -undefined dynamic_lookup
+    STDLDFLAGS := -bundle -undefined dynamic_lookup -flat_namespace
+    # Using dylib instead of bundle allows build time resolution
+    #STDLDFLAGS := -dynamiclib -fno-common -headerpad_max_install_names -undefined dynamic_lookup -install_name $(TARGETNAME).so
   endif
   ifdef USE_OPENGL
       LFLAGS = -framework OpenGL -framework GLUT
@@ -1376,7 +1379,8 @@ ifdef USE_GTK
     LFLAGS += -framework Carbon
     ifdef USE_GTK3
       #LIBS += gtkextra-quartz-$(GTKSFX).0 gdk-quartz-2.0 pangoft2-1.0
-      LIBS += gtk-$(GTKSFX).0 gtkextra-quartz-$(GTKSFX).0 gdk-$(GTKSFX).0 pangoft2-1.0
+      #LIBS += gtk-$(GTKSFX).0 gtkextra-quartz-$(GTKSFX).0 gdk-$(GTKSFX).0 pangoft2-1.0
+      LIBS += gtk-$(GTKSFX).0 gdk-$(GTKSFX).0 pangoft2-1.0
     else
       LIBS += gtk-quartz-$(GTKSFX).0 gdk-quartz-$(GTKSFX).0 pangoft2-1.0
     endif
