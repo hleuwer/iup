@@ -53,6 +53,8 @@ else
   endif
 endif
 
+LIBS += iuplua$(LUASFX) cdlua$(LUASFX)
+
 LIBNAME := $(LIBNAME)$(LUASFX)
 ifdef NO_LUAOBJECT
   DEFINES += IUPLUA_USELH

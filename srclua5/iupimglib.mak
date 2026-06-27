@@ -47,6 +47,9 @@ else
   USE_LUA51 = Yes
   LUASFX = 51
 endif
+
+LIBS += iuplua$(LUASFX)
+
 endif
 endif
 

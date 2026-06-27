@@ -3,7 +3,10 @@ ifeq ($(OS), Windows_NT)
 endif
 
 #TEC_UNAME=$(shell ls bin)
-TEC_UNAME=$(shell ./tecmake_init --uname)
+TEC_UNAME=$(shell . ~/bin/tecmake_init --init)
+
+MODEXT = so
+DLIBEXT = $(TEC_DYLIB_EXT)
 
 .PHONY: do_all iup iupgtk iupmot iupcd iupcontrols iupgl iupglcontrols iup_plot iup_mglplot iup_scintilla iupim iupimglib ledc iupview iuplua5 iupluaconsole iupluascripter iupole iupfiledlg iupweb iuptuio iuptest clean clean-target clean-obj clean-all
 #do_all: iup iupcd iupcontrols iupgl iupglcontrols iup_plot iup_mglplot iup_scintilla iupim iupimglib $(WINLIBS) iupweb iuptuio ledc iupview iuplua5 iupluaconsole iupluascripter
@@ -81,6 +84,7 @@ clean clean-target clean-obj:
 	do \
 	  cd $$i; $(MAKE)  -f ../tecmake.mak $@; cd ..; \
 	done
+	rm -rf obj lib bin
 
 install: install-app install-slib install-dlib install-mod install-inc
 
@@ -122,18 +126,19 @@ install-mod: mods52.list mods53.list
 #	done
 	@mkdir -p $(INSTALL_MODDIR)/5.2
 	@for i in $(shell cat mods52.list); do \
-		cp -f lib/$(TEC_UNAME)/Lua52/lib$$i $(INSTALL_LIBDIR)/lib$$i; \
-		ln -f -s $(INSTALL_LIBDIR)/lib$$i $(INSTALL_MODDIR)/5.2/$$i; \
+		echo "mod: "$$i.$(DLIBEXT) \
+		cp -f lib/$(TEC_UNAME)/Lua52/lib$$i.$(DLIBEXT) $(INSTALL_LIBDIR)/lib$$i.$(DLIBEXT); \
+		ln -f -s $(INSTALL_LIBDIR)/lib$$i.$(DLIBEXT) $(INSTALL_MODDIR)/5.2/$$i.$(MODEXT); \
 	done
-	@mkdir -p $(INSTALL_MODDIR)/5.3 
+	@mkdir -p $(INSTALL_MODDIR)/5.3
 	@for i in $(shell cat mods53.list); do \
-		cp -f lib/$(TEC_UNAME)/Lua53/lib$$i $(INSTALL_LIBDIR)/lib$$i; \
-		ln -f -s $(INSTALL_LIBDIR)/lib$$i $(INSTALL_MODDIR)/5.3/$$i; \
+		cp -f lib/$(TEC_UNAME)/Lua53/lib$$i.$(DLIBEXT) $(INSTALL_LIBDIR)/lib$$i.$(DLIBEXT); \
+		ln -f -s $(INSTALL_LIBDIR)/lib$$i.$(DLIBEXT) $(INSTALL_MODDIR)/5.3/$$i.$(MODEXT); \
 	done
-	@mkdir -p $(INSTALL_MODDIR)/5.4 
+	@mkdir -p $(INSTALL_MODDIR)/5.4
 	@for i in $(shell cat mods54.list); do \
-		cp -f lib/$(TEC_UNAME)/Lua54/lib$$i $(INSTALL_LIBDIR)/lib$$i; \
-		ln -f -s $(INSTALL_LIBDIR)/lib$$i $(INSTALL_MODDIR)/5.4/$$i; \
+		cp -f lib/$(TEC_UNAME)/Lua54/lib$$i.$(DLIBEXT) $(INSTALL_LIBDIR)/lib$$i.$(DLIBEXT); \
+		ln -f -s $(INSTALL_LIBDIR)/lib$$i.$(DLIBEXT) $(INSTALL_MODDIR)/5.4/$$i.$(MODEXT); \
 	done
 
 tec_uname:
@@ -149,9 +154,9 @@ ifeq (MacOS, $(TEC_SYSNAME))
 	@find . -name "*.dylib" > dlib.list
 endif
 #	@cd lib/$(TEC_UNAME)/Lua51 && ls *.so | sed  s/lib//1 > ../../../mods51.list
-	@cd lib/$(TEC_UNAME)/Lua52 && ls *.so | sed  s/lib//1 > ../../../mods52.list
-	@cd lib/$(TEC_UNAME)/Lua53 && ls *.so | sed  s/lib//1 > ../../../mods53.list
-	@cd lib/$(TEC_UNAME)/Lua54 && ls *.so | sed  s/lib//1 > ../../../mods54.list
+	@cd lib/$(TEC_UNAME)/Lua52 && ls *.$(DLIBEXT) | sed  s/lib//1 | sed s/\.$(DLIBEXT)//1 > ../../../mods52.list
+	@cd lib/$(TEC_UNAME)/Lua53 && ls *.$(DLIBEXT) | sed  s/lib//1 | sed s/\.$(DLIBEXT)//1 > ../../../mods53.list
+	@cd lib/$(TEC_UNAME)/Lua54 && ls *.$(DLIBEXT) | sed  s/lib//1 | sed s/\.$(DLIBEXT)//1 > ../../../mods54.list
 	@find bin/$(TEC_UNAME) -type f > apps.list
 	@find . -name "*.a" > slib.list
 	@echo $(TEC_UNAME) > tec_uname.txt

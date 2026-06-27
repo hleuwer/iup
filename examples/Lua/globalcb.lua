@@ -1,4 +1,4 @@
-
+local iup = require "iuplua"
 function gbutton_cb(but, press, x, y, status)
   print(but, press, x, y, status)
 end

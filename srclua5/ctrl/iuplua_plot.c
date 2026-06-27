@@ -460,6 +460,8 @@ int iup_plotlua_open(lua_State * L)
 /* obligatory to use require"iuplua_plot" */
 int luaopen_iuplua_plot(lua_State* L)
 {
+   printf("init iuplua_plot.c\n");
+   dylib_fix_print("Caller: iuplua_plot.c");
   return iup_plotlua_open(L);
 }
 

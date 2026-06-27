@@ -16,7 +16,7 @@ USE_IUPLUA = Yes
 USE_CDLUA = Yes
 
 INCLUDES =  ../src ../srclua5
-LIBS = iup_plot
+LIBS = iup_plot 
 DEF_FILE = ctrl/iuplua_plot.def
 
 ifdef USE_LUA_VERSION
@@ -52,7 +52,7 @@ else
 endif
 endif
 endif
-
+LIBS += iuplua$(LUASFX) cdlua$(LUASFX) ftgl
 LIBNAME := $(LIBNAME)$(LUASFX)
 ifdef NO_LUAOBJECT
   DEFINES += IUPLUA_USELH
