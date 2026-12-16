@@ -12,7 +12,7 @@ DLIBEXT = $(TEC_DYLIB_EXT)
 #do_all: iup iupcd iupcontrols iupgl iupglcontrols iup_plot iup_mglplot iup_scintilla iupim iupimglib $(WINLIBS) iupweb iuptuio ledc iupview iuplua5 iupluaconsole iupluascripter
 
 #MODS = iup iupgtk iupcd iupcontrols iupgl iupglcontrols iup_plot iup_mglplot iup_scintilla iupim iupimglib $(WINLIBS) iuptuio ledc iuplua5 iuptest iupview
-MODS = iup iupgtk iupcd iupcontrols  iupgl iupglcontrols iup_plot  iup_mglplot iup_scintilla iupim iupimglib $(WINLIBS) iuptuio ledc iuplua5 iuptest iupview
+MODS = iup iupgtk iupcd iupcontrols  iupgl iupglcontrols iup_plot  iup_mglplot iup_scintilla iupim iupimglib $(WINLIBS) iuptuio ledc iuplua5 iuptest iupview iupluaconsole 
 # leu: issue with linking bundle .so lib to application
 MODS_NOT_WORKING = iupluaconsole iupluascripter iupgl iupglcontrols iup_mglplot
 
